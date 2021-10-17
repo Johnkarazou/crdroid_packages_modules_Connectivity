@@ -79,6 +79,7 @@ public class TetheringConfiguration {
     };
 
     private static final String[] DEFAULT_IPV4_DNS = {"8.8.4.4", "8.8.8.8"};
+    private static final String[] PRIVACY_IPV4_DNS = {"1.0.0.1", "1.1.1.1"};
 
     @VisibleForTesting
     public static final int TETHER_USB_RNDIS_FUNCTION = 0;
@@ -220,7 +221,8 @@ public class TetheringConfiguration {
         preferredUpstreamIfaceTypes = getUpstreamIfaceTypes(res, isDunRequired);
 
         legacyDhcpRanges = getLegacyDhcpRanges(res);
-        defaultIPv4DNS = copy(DEFAULT_IPV4_DNS);
+        defaultIPv4DNS = copy(ctx.getPackageManager().hasSystemFeature("com.losp.privacy")
+                ? PRIVACY_IPV4_DNS : DEFAULT_IPV4_DNS);
         mEnableBpfOffload = getEnableBpfOffload(res);
         mEnableLegacyDhcpServer = getEnableLegacyDhcpServer(res);
 
