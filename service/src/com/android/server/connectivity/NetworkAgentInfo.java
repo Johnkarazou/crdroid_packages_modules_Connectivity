@@ -708,6 +708,10 @@ public class NetworkAgentInfo implements NetworkRanker.Scoreable {
         mNetd = netd;
         mDnsResolver = dnsResolver;
         mContext = context;
+        if (context != null) {
+            clatd.setUseCloudflareForMtu(
+                    context.getPackageManager().hasSystemFeature("com.losp.privacy"));
+        }
         mHandler = handler;
         mRegistry = new NetworkAgentMessageHandler(mHandler);
         this.factorySerialNumber = factorySerialNumber;

@@ -365,6 +365,13 @@ public class Nat464Xlat {
     /**
      * Starts/stops NAT64 prefix discovery and clatd as necessary.
      */
+    /** @see ClatCoordinator#setUseCloudflareForMtu */
+    public void setUseCloudflareForMtu(boolean useCloudflare) {
+        if (mClatCoordinator != null) {
+            mClatCoordinator.setUseCloudflareForMtu(useCloudflare);
+        }
+    }
+
     public void update() {
         // TODO: turn this class into a proper StateMachine. http://b/126113090
         switch (mState) {
